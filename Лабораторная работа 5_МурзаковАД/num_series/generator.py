@@ -46,3 +46,15 @@ def trend_series(n: int,
         start + step * i + (rng.uniform(-noise, noise) if noise else 0.0)
         for i in range(n)
     ]
+def ar1_series(n: int,
+               phi: float = 0.7,
+               noise_std: float = 1.0,
+               seed: Optional[int] = None) -> List[float]:
+    """Генерация AR(1)-процесса: x[0] = 0; x[i] = phi * x[i-1] + шум."""
+    _validate_n(n)
+    rng = random.Random(seed)
+    result = [0.0]
+    for _ in range(1, n):
+        noise = rng.gauss(0, noise_std)
+        result.append(phi * result[-1] + noise)
+    return result

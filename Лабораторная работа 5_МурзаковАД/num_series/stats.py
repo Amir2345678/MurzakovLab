@@ -26,3 +26,17 @@ def summarize(data: Sequence[float]) -> Dict[str, float]:
         "min": float(min(data)),
         "max": float(max(data)),
     }
+def autocorrelation_lag1(data: Sequence[float]) -> float:
+    """Автокорреляция первого порядка (лаг-1)."""
+    _ensure_not_empty(data)
+    n = len(data)
+    if n < 2:
+        raise ValueError("Для расчета автокорреляции нужно минимум 2 элемента")
+        
+    mean_val = mean(data)
+    num = sum((data[i] - mean_val) * (data[i-1] - mean_val) for i in range(1, n))
+    den = sum((x - mean_val) ** 2 for x in data)
+    
+    if den == 0:
+        return 0.0
+    return num / den
